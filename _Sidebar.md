@@ -1,0 +1,1 @@
+Wiki is wrote in Chinese. Help to translate it if you would help me.
