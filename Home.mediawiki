@@ -117,9 +117,3 @@ InPageEdit采用模块化设计，你可以自由调用IPE提供的几乎所有�
 ** 数据统计信息可以在[[Analysis]]查看
 ** 数据统计接口是小鱼君1月4日下午4时到隔天凌晨原创编写的
 ** 数据统计页面的数据表使用的是ECharts，研发团队曾隶属于百度集团后被Apache收购，由国人领衔
-
-<div style="height:2.5em"></div>
-----
-<center>InPageEdit-v2 is a MediaWiki plugin based on JavaScript. And write by [https://wjghj.cn/wiki/机智的小鱼君 机智的小鱼君].</center>
-<div style="height:12px"></div>
-<center>© Original by Wjghj Project, [https://www.gnu.org/licenses/gpl-3.0-standalone.html GNU General Public License 3.0] (2019- )<br/>See more: [https://common.wjghj.cn/wiki/InPageEdit-v2 Plugin page] [https://common.wjghj.cn/wiki/InPageEdit-v2/version-info Version info] [https://blog.wjghj.cn/index.php/contact Contact author]</center>
