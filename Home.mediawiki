@@ -1,7 +1,5 @@
-[[File:InPageEdit toolbox.png|thumb|五彩斑斓のInPageEdit工具盒]]
-'''InPageEdit'''是由机智的小鱼君使用JavaScript编写的MediaWiki插件。具有较好的移动设备支持以及<s>毫无卵用的</s>五彩斑斓设计。主要功能旨在使许多MediaWiki的功能在不打开新标签页的情况下完成(包括但不限于编辑)，极大加快维护wiki的速度。另外插件采用模块化设计，提供许多API可以自由调用，详见[[API]]。
+'''InPageEdit'''是由机智的小鱼君使用JavaScript编写的MediaWiki插件。具有较好的移动设备支持以及<s>毫无卵用的</s>五彩斑斓设计。主要功能旨在使许多MediaWiki的功能在不打开新标签页的情况下完成(包括但不限于编辑)，极大加快维护wiki的速度。另外插件采用模块化设计，提供许多API可以自由调用，详见[[SDK]]。
 
-{{tocright}}
 == 特色功能 ==
 === InPageEdit工具盒 ===
 * 在成功加载InPageEdit-v2后，屏幕的右下角应当出现如图所示的'''InPageEdit工具盒'''
@@ -21,28 +19,19 @@ InPageEdit_qedit_preview.png|在InPageEdit中预览您的编辑
 ==== 快速编辑段落 ====
 * 在段落编辑按钮后生成一个快速编辑按钮，让你快速编辑这个段落
 ==== 快速编辑其他页面 ====
-[[File:InPageEdit qedit navbar.png|thumb|left|可以通过Navbar快速修改Navbox模版而无需离开当前页面]]
-{{clear}}
 * 插件自动识别文章内的编辑链接，例如Navbox内的“查编论”快捷方式以及模版内的编辑链接，在其后生成一个快速编辑按钮，让你不需要打开新页面也能修改非当前页面的页面
-{{clear}}
 
 === 快速重定向 ===
-[[File:IPE redirect.png|thumb|left]]
-{{clear}}
 * 点击工具箱中黄橙色的“<span class="material-icons">flight_land</span> 飞机降落图标”，可以快速将某个页面重定向到本页面
 * 点击工具箱中玫瑰色的“<span class="material-icons">flight_takeoff</span> 飞机起飞图标”，可以快速将本页面重定向到某个页面
 
 === 快速重命名 ===
-[[File:IPE rename.png|thumb|left]]
-{{clear}}
 * 点击工具盒中紫色的“光标图标<span class="material-icons">format_italic</span>”，在不打开新标签页的情况下重命名本页面（移动本页面）
 
 === 快速删除页面 ===
 * 暂未实装
 
 === 快速预览差异 ===
-[[File:IPE diff.png|thumb|left]]
-{{clear}}
 * 在访问最近更改或者差异页面时，点击差异链接可以在不打开新页面的情况下快速阅览差异
 
 == 如何安装 ==
@@ -58,7 +47,7 @@ InPageEdit_qedit_preview.png|在InPageEdit中预览您的编辑
 
 === 自定义功能 ===
 InPageEdit采用模块化设计，你可以自由调用IPE提供的几乎所有功能
-: 详见：[[API#示例]]
+: 详见：[[SDK]]
 
 === 尝试一下 ===
 想尝试一下本插件吗？……
@@ -114,6 +103,6 @@ InPageEdit采用模块化设计，你可以自由调用IPE提供的几乎所有�
 * 虽然插件名字叫“页面内编辑(In page edit)”，但事实上IPE提供了比W+更多的编辑以外的额外功能，例如快速比较差异、快速重命名页面等等
 * 期初本插件的设计参考的是Fandom Design System，但后来改用类OOUI的设计风格，即便如此，本插件并未直接调用OOUI-JS，而是作者通过css进行的还原，源代码可以在上面的列表找到
 * 插件从2020年1月5日开始收集非隐私用户数据，用于统计分析插件功能的使用状况
-** 数据统计信息可以在[[Analysis]]查看
+** 数据统计信息可以在[[/analysis]]查看
 ** 数据统计接口是小鱼君1月4日下午4时到隔天凌晨原创编写的
-** 数据统计页面的数据表使用的是ECharts，研发团队曾隶属于百度集团后被Apache收购，由国人领衔
+** 数据统计页面的数据表使用的是ECharts，ECharts研发团队由国人领衔，曾隶属于百度集团，后被Apache收购
