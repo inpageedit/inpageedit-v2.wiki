@@ -1,0 +1,255 @@
+== Quick Edit ==
+<code>InPageEdit.edit(options)</code>
+* <code>options</code>: {'''object'''}
+** <code>page</code>: Required; Page name
+** <code>revision</code>: Revision number
+** <code>section</code>: Section number
+
+Basic calling:
+<pre>
+InPageEdit.edit({
+  page: mw.config.get('wgPageName')
+});
+</pre>
+
+== Quick Redirect ==
+<code>InPageEdit.redirect(type)</code>
+* <code>type</code>: '''"string"'''(to/from)
+** from: Redirect a page to current one
+** to: Redirect the current page to another
+
+Basic calling:
+<pre>
+InPageEdit.redirect('from');
+InPageEdit.redirect('to');
+</pre>
+
+== Quick Delete ==
+<code>InPageEdit.deletepage()</code>
+* <code>?</code>
+WIP
+
+== Quick Rename ==
+<code>InPageEdit.renamepage()</code>
+* Open the Quick Rename window
+
+== InPageEdit Preference ==
+<code>InPageEdit.preference()</code>
+* Open the Preference window
+
+== Quick Diff ==  
+<code>InPageEdit.quickDiff(options)</code>
+* <code>options</code>: {'''object'''}
+** <code>fromtitle</code>: First title to compare.
+** <code>fromid</code>: First page ID to compare. <b>Type:</b> integer 
+** <code>fromrev</code>: First revision to compare. <b>Type:</b> integer
+** <code>fromtext</code>: Use this text instead of the content specified by <code>fromtitle</code>, <code>fromid</code> or <code>fromrev</code>. 
+** <code>frompst</code>: Do a pre-save transform on <code>fromtext</code>. <b>Type:</b> boolean 
+** <code>totitle</code>: Second title to compare.
+** <code>toid</code>: Second page ID to compare. <b>Type:</b> integer 
+** <code>torev</code>: Second revision to compare. <b>Type:</b> integer
+** <code>torelative</code>: Compare to a relative revision of <code>fromtitle</code>, <code>fromid</code> or <code>fromrev</code>. All the other "to" options will be ignored. Possible values: <code>prev</code>, <code>next</code>, <code>cur</code>
+** <code>totext</code>: Use this text instead of the content specified by <code>totitle</code>, <code>toid</code>, <code>torev</code>, or <code>torelative</code>.
+** <code>topst</code>: Do a pre-save transform on <code>totext</code>. <b>Type:</b> boolean
+
+Basic calling (comeparing the latest and the previous revision):
+<pre>
+InPageEdit.quickDiff({
+  fromtitle: mw.config.get('wgPageName'),
+  torelative: 'prev'
+});
+</pre>
+
+== Add Quick Edit Link ==
+'''This module will run by deafult when the page is loaded'''<ref>'''If the page is a article, the plugin will run this module automaticly via these parameter''': <code>InPageEdit.articleLink($('#mw-content-text a:not(.new)'))</code></ref>
+
+<code>InPageEdit.articleLink(element)</code>
+* <code>element</code>: <'''element'''>
+** Default value: <code>$('#mw-content-text a:not(.new)')</code>
+** Identify and add Quick Edit links
+
+No examples available
+
+== Loading Box ==
+'''Not recommended'''<ref>'''This is an internal module to shield the screen to block user actions, and SHOULD NOT be used independently.'''<br/>If you like IPE-style progress-bar, please use this gadget:<br/>
+<div class="ipe-progress" style="width:300px"><div class="ipe-progress-bar"></div></div><code><nowiki><div class="ipe-progress" style="width:A WIDTH"><div class="ipe-progress-bar"></div></div></nowiki></code></ref>
+
+<code>InPageEdit.progress(title)</code>
+* <code>title</code>: '''"string"''',√'''boolean'''×
+** true: Switch the top loading box status to "done"
+** false: Close the top loading box
+** string: Create a loading box using the string as the title
+
+<pre>
+function testProgress() {
+  InPageEdit.progress('Testing loading box……');
+  setTimeout(function(){
+    InPageEdit.progress(true);
+    setTimeout(function(){
+      InPageEdit.progress(false);
+    },3000);
+  },5000);
+}
+</pre>
+
+== Changelog ==
+'''Wjghj Project server is not bandwidth-optimised or concurrency-optimised. Please DO NOT call this function TOO FREQUENTLY'''<ref>'''Every time calling this function will post a GET request to the Wjghj Project server''', and this will stress the server</ref>
+
+<code>InPageEdit.versionInfo()</code>
+* Open the changelog window, which allows you view the changelog without opening Wjghj Common Wiki
+
+== Version ==
+'''DO NOT rewrite this variable; this is a variable, not a function'''
+
+<code>InPageEdit.version</code>
+* Get te version number
+** Response: String
+
+== Instance Demo ==
+With IPE SDK, you can create many customized plugin. Here's some simple, useful instances.
+
+=== InPageEdit Toolbox ===
+InPageEdit Toolbox is the example extension for InPageEdit-v2. It is loaded for everyone by default. As long as you understood the code, you can customize the toolbox as you want.
+{| class="wikitable mw-collapsible mw-collapsed" style="width: 100%;"
+! Source code
+|-
+|
+<source lang="javascript">/** 
+ * InPageEdit Toolbox
+ * Example extension for InPageEdit-v2,
+ * Default loaded for everyone.
+ **/
+mw.hook('InPageEdit').add(function () {
+  /** Not article **/
+  if (mw.config.get('wgIsArticle') === false) {
+    return;
+  }
+  /** 
+   * @param{msg} type: function - this is the function for load i18n-js strings
+   ** You can use normally strings insteed.
+   **/
+  $('<div>', { id: 'ipe-edit-toolbox' }).append(
+    $('<ul>', { class: 'btn-group group1' }).append(
+      $('<li>', { class: 'btn-tip-group' }).append(
+        $('<div>', { class: 'btn-tip', text: msg('quick-edit') }),
+        $('<button>', { id: 'edit-btn', class: 'ipe-toolbox-btn material-icons', text: 'edit' })
+      ),
+      $('<li>', { class: 'btn-tip-group' }).append(
+        $('<div>', { class: 'btn-tip', text: msg('redirect-from') }),
+        $('<button>', { id: 'redirectfrom-btn', class: 'ipe-toolbox-btn material-icons', text: 'flight_land' })
+      ),
+      $('<li>', { class: 'btn-tip-group' }).append(
+        $('<div>', { class: 'btn-tip', text: msg('redirect-to') }),
+        $('<button>', { id: 'redirectto-btn', class: 'ipe-toolbox-btn material-icons', text: 'flight_takeoff' })
+      )
+    ),
+    $('<ul>', { class: 'btn-group group2' }).append(
+      $('<div>', { style: 'display: flex;' }).append(
+        $('<li>', { class: 'btn-tip-group' }).append(
+          $('<div>', { class: 'btn-tip', text: msg('quick-delete') }),
+          $('<button>', { id: 'deletepage-btn', class: 'ipe-toolbox-btn material-icons', text: 'delete_forever' })
+        ),
+        $('<li>', { class: 'btn-tip-group' }).append(
+          $('<div>', { class: 'btn-tip', text: msg('quick-rename') }),
+          $('<button>', { id: 'renamepage-btn', class: 'ipe-toolbox-btn material-icons', text: 'format_italic' })
+        ),
+        $('<li>', { class: 'btn-tip-group' }).append(
+          $('<div>', { class: 'btn-tip', text: msg('ipe-preference') }),
+          $('<button>', { id: 'preference-btn', class: 'ipe-toolbox-btn material-icons', text: 'settings' })
+        )
+      )
+    ),
+    $('<button>', { class: 'ipe-toolbox-btn material-icons', id: 'toolbox-toggle', text: 'add' })
+  ).appendTo('body');
+  $('#ipe-edit-toolbox #toolbox-toggle').click(function () {
+    $('#ipe-edit-toolbox #toolbox-toggle, #ipe-edit-toolbox .btn-group').toggleClass('opened');
+  });
+  $('body > *:not(#ipe-edit-toolbox)').click(function () {
+    $('#ipe-edit-toolbox #toolbox-toggle, #ipe-edit-toolbox .btn-group').removeClass('opened');
+  });
+  $('#ipe-edit-toolbox .btn-group .ipe-toolbox-btn').click(function () {
+    InPageEdit.analysis({ type: 'functionCount', function: '工具盒' });
+    switch ($(this).attr('id')) {
+      case 'edit-btn':
+        InPageEdit.quickEdit({
+          page: mw.config.get('wgPageName'),
+          revision: mw.config.get('wgRevisionId')
+        });
+        break;
+      case 'redirectfrom-btn':
+        InPageEdit.quickRedirect('from');
+        break;
+      case 'redirectto-btn':
+        InPageEdit.quickRedirect('to');
+        break;
+      case 'preference-btn':
+        InPageEdit.preference();
+        break;
+      case 'deletepage-btn':
+        InPageEdit.quickDelete();
+        break;
+      case 'renamepage-btn':
+        InPageEdit.quickRename();
+        break;
+    }
+  });
+  mw.hook('InPageEdit.toolbox').fire();
+});</source>
+|}
+
+=== Add Quick Edit link after the edit link ===
+This instance have been tested on Vector, Timeless and Hydra skin. This is for Gamepedia users.
+{| class="wikitable mw-collapsible mw-collapsed" style="width: 100%;"
+! Source code
+|-
+|
+<source lang="javascript">mw.hook('InPageEdit').add(function () {
+  $('#ca-view').after(
+    $('<li>', {
+      id: 'ca-quick-edit',
+      class: 'collapsible'
+    }).append(
+      $('<span>').append(
+        $('<a>', {
+          href: 'javascript:void(0)',
+          text: 'Quick Edit'
+        }).click(function () {
+          InPageEdit.edit({
+            page: mw.config.get('wgPageName'),
+            revision: mw.config.get('wgRevisionId')
+          });
+        })
+      )
+    )
+  );
+});</source>
+|}
+
+=== Add Quick Edit link to edit-dropdown ===
+This instance have been tested on Oasis. This is for Fandom users.
+{| class="wikitable mw-collapsible mw-collapsed" style="width: 100%;"
+! Source code
+|-
+|
+<source lang="javascript">mw.hook('InPageEdit').add(function () {
+  $('.page-header__contribution-buttons .wds-dropdown__content .wds-list').append(
+    $('<li>', {
+      id: 'ca-quick-edit',
+      class: 'collapsible'
+    }).append(
+      $('<a>', {
+        href: 'javascript:void(0)',
+        text: 'Quick Edit'
+      }).click(function () {
+        InPageEdit.edit({
+          page: mw.config.get('wgPageName'),
+          revision: mw.config.get('wgRevisionId')
+        });
+      })
+    )
+  );
+});</source>
+|}
+
+== Note ==
+<references />
