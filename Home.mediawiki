@@ -7,10 +7,6 @@
 
 === 快速编辑 ===
 ==== 编辑 ====
-<gallery>
-InPageEdit_qedit.png|快速编辑
-InPageEdit_qedit_preview.png|在InPageEdit中预览您的编辑
-</gallery>
 * 点击工具箱中天蓝色的“<span class="material-icons">edit</span> 铅笔图标”，在不打开新标签页的情况下编辑页面
 * 编辑器提供预览功能
 * 也可以编辑页面的历史版本以便快速修复
@@ -37,7 +33,7 @@ InPageEdit_qedit_preview.png|在InPageEdit中预览您的编辑
 == 如何安装 ==
 === 个人使用 ===
 在您的个人js页(<code>User:你的用户名/common.js</code>)添加以下代码：
-<pre class="prettyprint lang-js">mw.loader.load('https://common.wjghj.cn/js/InPageEdit-v2');</pre>
+<source lang="javascript">mw.loader.load('https://common.wjghj.cn/js/InPageEdit-v2');</source>
 
 '''注意'''：在保存之后，您可能需要清除浏览器缓存才能看到所作出的变更的影响。
 * Firefox或Safari：按住Shift的同时单击刷新，或按Ctrl-F5或Ctrl-R（Mac为⌘-R）
@@ -58,7 +54,7 @@ InPageEdit采用模块化设计，你可以自由调用IPE提供的几乎所有�
 
 === 手动删除个人js ===
 删除您的个人js页(<code>User:你的用户名/common.js</code>)中的以下代码：
-<pre class="prettyprint lang-js">mw.loader.load('https://common.wjghj.cn/js/InPageEdit-v2');</pre>
+<source lang="javascript">mw.loader.load('https://common.wjghj.cn/js/InPageEdit-v2');</source>
 
 '''注意'''：在保存之后，您可能需要清除浏览器缓存才能看到所作出的变更的影响。
 * Firefox或Safari：按住Shift的同时单击刷新，或按Ctrl-F5或Ctrl-R（Mac为⌘-R）
